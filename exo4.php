@@ -7,7 +7,7 @@ nouvel onglet et le tableau sera trié par ordre alphabétique de la capitale).<
 <h2>Résultat</h2>
 
 <?php
-
+//On reprend les variables et la fonction de l'exercice 2
 $capitales = [
     "France"=>"Paris",
     "Allemagne"=>"Berlin",
@@ -19,13 +19,13 @@ ksort($capitales);
 
 function afficherTableHTML($capitales) {
     echo "<table border='1' cellpadding='5' cellspacing='0'>";
-    echo "<tr><th>PAYS</th><th>CAPITALE</th><th>Lien Wiki</th></tr>";
+    echo "<tr><th>PAYS</th><th>CAPITALE</th><th>Lien Wiki</th></tr>"; //On ajoute le th Lien Wiki
     forEach($capitales as $pays => $ville) {
         echo "<tr>";
         $paysMaj = strtoupper($pays);
         echo "<td>" . $paysMaj . "</td>";
         echo "<td>" . $ville . "</td>";
-        echo "<td>" . "<a href='https://fr.wikipedia.org/wiki/$ville'>Lien</a>" . "</td>";
+        echo "<td>" . "<a href='https://fr.wikipedia.org/wiki/$ville'>Lien</a>" . "</td>"; //On ajoute la colone du lien wiki, en ajoutant la balise HTML a (balise Hyperlink) mais en modifiant la dernière partie du lien qui indique de base le pays par la variable $ville pour que à chaque boucle le lien s'adapte au pays (la clé) de la ligne
         echo "</tr>";
     }
     echo "</table>";
