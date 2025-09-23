@@ -16,21 +16,17 @@ $capitales = [
 
 ksort($capitales);
 
-function paysMaj($capitales) {
-    forEach($capitales as $pays) {
-       $pays = strtoupper($key);
+function afficherTableHTML($capitales) {
+    echo "<table border='1' cellpadding='5' cellspacing='0'>";
+    echo "<tr><th>PAYS</th><th>CAPITALE</th></tr>";
+    forEach($capitales as $pays => $ville) {
+        echo "<tr>";
+        $paysMaj = strtoupper($pays);
+        echo "<td>" . $paysMaj . "</td>";
+        echo "<td>" . $ville . "</td>";
+        echo "</tr>";
     }
+    echo "</table>";
 }
 
-function afficherTableHTML($capitales) {
-    echo "<table>";
-    forEach($capitales as $pays => $capitale) {
-        echo "<th>Pays</th>";
-        forEach($capitales as $pays) {
-            echo "<tr>";
-        }
-        forEach($capitales as $capitale) {
-            echo "<tr>";
-        }
-    }
-}
+afficherTableHTML($capitales);
