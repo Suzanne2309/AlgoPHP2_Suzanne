@@ -18,29 +18,32 @@ $nomsInput = [
     "sexe",
 ];
 
-
-function afficherInput($nomsInput) {
+//On combine les boucle forEach(champs de formulaire $nomsInput et le selector) crée précédamment et dans le echo form on ajoute le bouton submit
+function afficherFormulaire($nomsInput) {
     echo "<form action='/subscribe' method='post' class='info' novalidate>";
+
+    //Création des champs de formulaire avec cette fonction forEach
     forEach($nomsInput as $champs=>$champ) {
         echo "<label for='$champ'> $champ </label><br>"; 
         echo "<input type='text' name='$champ'><br>"; 
     };
-    echo "</form>"; 
-}
 
-afficherInput($nomsInput); 
-
-$elements = ["Développeur Logiciel","Designer web","Intégrateur", "Chef de projet"];
-
-function alimenterListeDeroulante($elements) {
-    echo "<label>Titre de civilité : </label>"; 
-    echo "<select name='Mx'>"; 
+    //Création du champ de choix pour les parcours de formation avec une balise select
+    $elements = ["Développeur Logiciel", "Designer web", "Intégrateur", "Chef de projet"];
+    echo "<label>Parcours de formation : </label>"; 
+    echo "<select name='pf'>"; 
     forEach($elements as $options=>$option) {
         echo "<option value='$option'>$option</option>"; 
     };
-    echo "</select>"; 
-};
+    echo "</select>";
 
-alimenterListeDeroulante($elements);
+    //On met une balise html breack pour éviter que input ce met à côté du selecteur de choix
+    echo "<br>";
 
-//Création de button submit
+    //Création de button submit
+    echo "<input type='submit' value='Inscription'/>";
+
+    echo "</form>"; 
+}
+
+afficherFormulaire($nomsInput);
